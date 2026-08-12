@@ -1,0 +1,17 @@
+# generated artefacts
+.demo/
+wfa/
+wfa_anchored/
+*.pyc
+__pycache__/
+
+# MetaTrader build output
+*.ex4
+*.ex5
+
+# tester outputs pulled from <Terminal>/Common/Files/Apex/
+opt_passes.csv
+opt_returns.csv
+wfa_results.csv
+trades_*.csv
+*.state
