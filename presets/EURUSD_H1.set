@@ -1,0 +1,147 @@
+; Apex Session Trend - starting preset for EURUSD H1
+; Load in MetaTrader: EA properties -> Inputs -> Load
+;
+; IMPORTANT: InpServerWinterGmtOff must match YOUR broker. The value 2 assumes an
+; EET server (UTC+2 winter / UTC+3 summer), which covers most retail FX brokers.
+; Verify by comparing the EA's init log line against a known UTC clock.
+;
+; These are STARTING values, not optimised values. Run the walk-forward protocol in
+; docs/VALIDATION.md before trading. Risk parameters must be held FIXED during
+; optimisation - see the FIXED dict in tools/walkforward.py.
+
+InpMagic=8811452
+InpTradeComment=APEX-ST
+InpLogLevel=3
+InpEnableCsvTradeLog=true
+
+; --- timezone / sessions ---
+InpTzMode=1
+InpServerWinterGmtOff=2
+InpServerDstRule=1
+InpSessionMode=0
+InpSessionExit=2
+InpLondonOpenMin=480
+InpLondonCloseMin=990
+InpNewYorkOpenMin=480
+InpNewYorkCloseMin=1020
+InpCustomUtcOpenMin=720
+InpCustomUtcCloseMin=960
+InpEntryCutoffMinBeforeEnd=20
+InpEodFlattenUtcMin=1245
+InpBlockRollover=true
+InpRolloverStartUtcMin=1250
+InpRolloverEndUtcMin=1275
+InpBlockMonday=false
+InpBlockFriday=false
+InpFridayLastEntryUtcMin=900
+InpFridayFlattenUtcMin=1140
+InpDstTransitionGuardHours=2
+
+; --- trend / momentum ---
+InpHtf=16388
+InpHtfEmaPeriod=50
+InpHtfSlopeBars=8
+InpHtfMinSlopeAtr=0.04
+InpHtfAdxPeriod=14
+InpHtfAdxMin=18.0
+InpEmaFast=20
+InpEmaSlow=50
+InpAdxPeriod=14
+InpAdxMin=20.0
+InpRequireAdxRising=true
+InpRequireDiAlignment=true
+
+; --- volatility ---
+InpAtrPeriod=14
+InpAtrSlowPeriod=100
+InpAtrPctLookback=250
+InpAtrPctFloor=25.0
+InpAtrPctCeiling=92.0
+InpAtrRatioMin=0.70
+InpAtrRatioMax=2.20
+InpSpikeBarAtrMult=3.0
+InpSpikeLookbackBars=3
+InpSpikeCooldownBars=6
+InpMinAtrPoints=0.0
+
+; --- news (disable in the tester: calendar data is usually unavailable) ---
+InpUseCalendar=false
+InpCalendarMinImportance=2
+InpNewsBlockBeforeMin=15
+InpNewsBlockAfterMin=20
+InpNewsFlattenOpen=false
+InpNewsCurrencies=AUTO
+
+; --- spread / execution ---
+InpMaxSpreadPoints=25.0
+InpSpreadMedianMult=2.0
+InpSpreadAtrPct=8.0
+InpSpreadSampleSize=600
+InpSlippagePoints=12
+InpMaxAvgSlippagePoints=6.0
+InpOrderRetries=3
+InpOrderRetryWaitMs=250
+
+; --- entry ---
+InpPullbackLookback=6
+InpPullbackAtrTol=0.25
+InpStructureAtrTol=0.60
+InpRequireBreakPrevHigh=true
+InpMinBarsBetweenEntries=3
+InpMaxBarsInTrade=96
+
+; --- stop / target ---
+InpSwingLookback=8
+InpSlBufferAtr=0.15
+InpMinSlAtr=0.80
+InpMaxSlAtr=3.00
+InpTpR=1.60
+InpUsePartialClose=true
+InpPartialAtR=1.00
+InpPartialFraction=0.50
+InpUseBreakEven=true
+InpBreakEvenAtR=1.00
+InpBreakEvenOffsetAtr=0.10
+InpTrailMode=1
+InpTrailStartR=1.00
+InpTrailChandBars=10
+InpTrailAtrMult=2.00
+
+; --- sizing / compounding (DO NOT OPTIMISE) ---
+InpSizingMode=0
+InpRiskPercent=0.50
+InpMaxRiskPercentHardCap=1.00
+InpFixedLots=0.10
+InpMaxAggregateRiskPct=1.50
+InpMaxOpenPositions=2
+InpMaxPositionsPerDirection=1
+InpMaxLotAbsolute=5.00
+InpMaxEffectiveLeverage=10.0
+InpMaxMarginUtilPct=20.0
+InpMaxCurrencyExposurePct=100.0
+InpRoundLotsDown=true
+
+; --- drawdown de-risking (DO NOT OPTIMISE) ---
+InpUseDdDerisk=true
+InpDdTier1Pct=5.0
+InpDdTier1Factor=0.50
+InpDdTier2Pct=10.0
+InpDdTier2Factor=0.25
+InpDdHaltPct=18.0
+InpRestoreOnlyAtNewHwm=true
+
+; --- loss limits / cool-down (DO NOT OPTIMISE) ---
+InpDailyMaxLossPct=2.0
+InpDailyLimitIncludesFloat=true
+InpDailyLimitFlattens=true
+InpWeeklyMaxLossPct=5.0
+InpCoolDownLossCount=3
+InpCoolDownHours=24
+InpCoolDownEscalates=true
+InpMaxTradesPerDay=4
+
+; --- tester ---
+InpWriteTesterCsv=true
+InpRunTag=
+InpTesterMinTrades=40
+InpTesterMaxDdPct=25.0
