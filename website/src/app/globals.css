@@ -1,0 +1,544 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   RISQ — Design System
+   Palette: obsidian (void) · gold (rizq / provision) · emerald (barakah)
+   ========================================================================== */
+
+@theme {
+  /* --- Surfaces -------------------------------------------------------- */
+  --color-void: #04050a;
+  --color-obsidian: #080a11;
+  --color-carbon: #0d1018;
+  --color-slate-deep: #141925;
+  --color-ash: #1d2331;
+
+  /* --- Gold (primary accent) ------------------------------------------ */
+  --color-gold-50: #fdf6e3;
+  --color-gold-100: #f7e7bd;
+  --color-gold-200: #f0d494;
+  --color-gold: #d9b45c;
+  --color-gold-500: #c69a3c;
+  --color-gold-600: #a67c26;
+  --color-gold-700: #7d5c1a;
+  --color-gold-900: #3d2c0b;
+
+  /* --- Emerald (barakah / growth) ------------------------------------- */
+  --color-barakah-100: #b8f5da;
+  --color-barakah-300: #6ee7b7;
+  --color-barakah: #10b981;
+  --color-barakah-600: #059669;
+  --color-barakah-800: #064e3b;
+  --color-barakah-950: #032019;
+
+  /* --- Signal --------------------------------------------------------- */
+  --color-blood: #e2504a;
+  --color-blood-deep: #3b1210;
+
+  /* --- Text ----------------------------------------------------------- */
+  --color-bone: #ece6d9;
+  --color-bone-dim: #a8a293;
+  --color-bone-faint: #6b675e;
+
+  /* --- Type ----------------------------------------------------------- */
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-arabic: var(--font-amiri), serif;
+
+  /* --- Motion --------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Animations ------------------------------------------------------ */
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-slow: marquee 90s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-spin-reverse: spin-reverse 44s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+  --animate-breathe: breathe 5s ease-in-out infinite;
+  --animate-scan: scan 4s var(--ease-in-out-expo) infinite;
+  --animate-flicker: flicker 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+  52% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  border-color: color-mix(in oklab, var(--color-bone) 8%, transparent);
+}
+
+html {
+  background-color: var(--color-void);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis owns scrolling */
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-void);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    var(--color-gold-700),
+    var(--color-gold-900)
+  );
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-500);
+}
+
+/* Hide native cursor only where a custom cursor is viable */
+@media (hover: hover) and (pointer: fine) {
+  html.risq-cursor,
+  html.risq-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility container-risq {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 88rem;
+  @media (min-width: 768px) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Gold foil text */
+@utility text-foil {
+  background-image: linear-gradient(
+    100deg,
+    #7d5c1a 0%,
+    #d9b45c 18%,
+    #fdf6e3 34%,
+    #f0d494 47%,
+    #a67c26 62%,
+    #f7e7bd 80%,
+    #c69a3c 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+@utility text-bone-gradient {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-bone) 0%,
+    color-mix(in oklab, var(--color-bone) 45%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline label */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Glass panel */
+@utility panel {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-gold) 14%, transparent);
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--color-bone) 6%, transparent) 0%,
+    color-mix(in oklab, var(--color-bone) 2%, transparent) 40%,
+    transparent 100%
+  );
+  backdrop-filter: blur(14px);
+}
+
+@utility panel-solid {
+  border-radius: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 8%, transparent);
+  background: linear-gradient(
+    165deg,
+    var(--color-carbon) 0%,
+    var(--color-obsidian) 100%
+  );
+}
+
+/* Thin top-lit edge used on cards */
+@utility edge-lit {
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 12%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-gold) 70%, transparent),
+      transparent
+    );
+  }
+}
+
+@utility glow-gold {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-gold) 22%, transparent),
+    0 8px 40px -12px color-mix(in oklab, var(--color-gold) 40%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--color-gold-100) 16%, transparent);
+}
+
+@utility mask-fade-y {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+/* Numeric tabular figures for money */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@utility hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Texture layers
+   ========================================================================== */
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.28) 3px 4px
+  );
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    transparent 0%,
+    color-mix(in oklab, var(--color-void) 88%, transparent) 100%
+  );
+}
+
+/* Faint girih graph paper */
+.grid-veil {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--color-bone) 4%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-bone) 4%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 72px 72px;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.risq-cursor,
+  html.risq-cursor * {
+    cursor: auto !important;
+  }
+}
+
+:where(a, button, [role="button"], input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ==========================================================================
+   Range slider — used by the projection simulator and the Ladder setup
+   ========================================================================== */
+
+.risq-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--color-gold) 0%,
+    var(--color-gold) var(--range-pct, 50%),
+    color-mix(in oklab, var(--color-bone) 12%, transparent) var(--range-pct, 50%),
+    color-mix(in oklab, var(--color-bone) 12%, transparent) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.risq-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-gold-100);
+  border: 1px solid var(--color-gold-600);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--color-gold) 14%, transparent),
+    0 2px 10px -2px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 220ms var(--ease-out-back),
+    box-shadow 220ms ease;
+}
+
+.risq-range:hover::-webkit-slider-thumb,
+.risq-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.22);
+  box-shadow:
+    0 0 0 6px color-mix(in oklab, var(--color-gold) 22%, transparent),
+    0 2px 14px -2px rgba(0, 0, 0, 0.9);
+}
+
+.risq-range::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+}
+
+.risq-range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: var(--color-gold-100);
+  border: 1px solid var(--color-gold-600);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-gold) 14%, transparent);
+}
+
+.risq-range::-moz-range-track {
+  height: 2px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-bone) 12%, transparent);
+}
+
+/* ==========================================================================
+   Custom checkbox — the Ladder task list. The satisfying one.
+   ========================================================================== */
+
+.risq-check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 22%, transparent);
+  background: color-mix(in oklab, var(--color-bone) 4%, transparent);
+  transition:
+    border-color 320ms ease,
+    background-color 320ms ease,
+    transform 320ms var(--ease-out-back),
+    box-shadow 320ms ease;
+}
+
+.risq-check svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--color-void);
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 380ms var(--ease-out-expo) 60ms;
+}
+
+.risq-check[data-checked="true"] {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--color-gold) 16%, transparent),
+    0 4px 18px -4px color-mix(in oklab, var(--color-gold) 60%, transparent);
+}
+
+.risq-check[data-checked="true"] svg {
+  stroke-dashoffset: 0;
+}
+
+group:hover .risq-check,
+.risq-task:hover .risq-check {
+  border-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
+}
