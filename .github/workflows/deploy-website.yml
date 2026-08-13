@@ -1,0 +1,81 @@
+name: Deploy website
+
+# Builds website/ as a static export and publishes it to the gh-pages branch,
+# which GitHub Pages serves at https://<user>.github.io/Eabot/
+#
+# Pages must be configured once, by hand:
+#   Settings → Pages → Source: "Deploy from a branch" → Branch: gh-pages / (root)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy-website.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        working-directory: website
+        run: npm ci
+
+      - name: Type check
+        working-directory: website
+        run: npx tsc --noEmit
+
+      - name: Lint
+        working-directory: website
+        run: npx eslint src
+
+      - name: Build static export
+        working-directory: website
+        env:
+          # Sub-path the site is served from. Set to an empty string if you move
+          # to a custom domain at the root.
+          NEXT_PUBLIC_BASE_PATH: /Eabot
+        run: npm run build
+
+      - name: Publish to gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if [ ! -d website/out ]; then
+            echo "::error::website/out was not produced by the build"
+            exit 1
+          fi
+
+          # Without this, GitHub Pages runs Jekyll, which silently drops
+          # directories beginning with an underscore — including _next.
+          touch website/out/.nojekyll
+
+          cd website/out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy website from ${GITHUB_SHA}"
+          git push -q --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            HEAD:gh-pages
+
+          echo "Published $(find . -type f | wc -l) files to gh-pages"

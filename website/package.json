@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/Eabot next build",
+    "serve": "npx --yes serve@latest out -l 3000",
     "lint": "eslint"
   },
   "dependencies": {
